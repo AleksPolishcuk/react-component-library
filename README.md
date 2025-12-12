@@ -1,73 +1,169 @@
-# React + TypeScript + Vite
+# React Component Library
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Компонентна бібліотека, створена з використанням React, TypeScript та Storybook.
 
-Currently, two official plugins are available:
+## 📦 Компоненти
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### 1. Input Component
 
-## React Compiler
+Смарт-компонент вводу з підтримкою:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Різних типів (text, password, number, email)
+- Перемикання видимості пароля
+- Кнопки очищення
+- Валідації та відображення помилок
+- Повна сумісність з react-hook-form
 
-## Expanding the ESLint configuration
+### 2. Toast Component
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Компонент сповіщень:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Автоматичне закриття
+- 4 типи: success, error, warning, info
+- Анімації з Framer Motion
+- Можливість закриття вручну
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### 3. SidebarMenu Component
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Бічне меню з вкладеною структурою:
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- Слайд-анімація
+- Розгортання/згортання підменю
+- Закриття по кліку на оверлей
+- Підтримка кількох рівнів вкладеності
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🚀 Початок роботи
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Встановлення
+
+\`\`\`bash
+
+# Клонування репозиторію
+
+git clone <repo-url>
+cd react-component-library
+
+# Встановлення залежностей
+
+npm install
+
+# Запуск Storybook
+
+npm run storybook
+
+# Запуск додатку
+
+npm run dev
+\`\`\`
+
+### Команди
+
+- \`npm run dev\` - запуск додатку
+- \`npm run storybook\` - запуск Storybook
+- \`npm run build\` - збірка додатку
+- \`npm run build-storybook\` - збірка Storybook
+- \`npm run lint\` - перевірка коду
+- \`npm run format\` - форматування коду
+
+## 📸 Скріншоти компонентів
+
+### Input Component
+
+![Input Default State](screenshots/input-default.png)
+_Звичайний інпут з плейсхолдером_
+
+![Input Password](screenshots/input-password.png)
+_Поле пароля з перемикачем видимості_
+
+![Input Clearable](screenshots/input-clearable.png)
+_Інпут з кнопкою очищення_
+
+### Toast Component
+
+![Toast Success](screenshots/toast-success.png)
+_Сповіщення про успіх_
+
+![Toast Error](screenshots/toast-error.png)
+_Сповіщення про помилку_
+
+![Multiple Toasts](screenshots/toast-multiple.png)
+_Декілька сповіщень_
+
+### SidebarMenu Component
+
+![Sidebar Closed](screenshots/sidebar-closed.png)
+_Кнопка відкриття меню_
+
+![Sidebar Open](screenshots/sidebar-open.png)
+_Відкрите бічне меню_
+
+![Sidebar Nested](screenshots/sidebar-nested.png)
+_Меню з розгорнутим підменю_
+
+### Storybook Interface
+
+![Storybook UI](screenshots/storybook-ui.png)
+_Інтерфейс Storybook з компонентами_
+
+![React Hook Form Demo](screenshots/form-demo.png)
+_Демо інтеграції з React Hook Form_
+
+## 🛠 Технології
+
+- **React 18** - бібліотека для побудови UI
+- **TypeScript** - типобезпека
+- **Vite** - збірка та дев-сервер
+- **Storybook 7** - документація компонентів
+- **Framer Motion** - анімації
+- **React Hook Form** - управління формами
+- **CSS Modules** - ізольовані стилі
+- **ESLint + Prettier** - якість коду
+
+## 📁 Структура проекту
+
+\`\`\`
+src/
+├── components/ # Компоненти бібліотеки
+│ ├── Input/ # Input компонент
+│ ├── Toast/ # Toast компонент
+│ ├── SidebarMenu/ # SidebarMenu компонент
+│ └── index.ts # Barrel експорт
+├── stories/ # Storybook stories
+├── App.tsx # Демо-додаток
+├── main.tsx # Точка входу
+└── index.css # Глобальні стилі
+\`\`\`
+
+## 🎯 Особливості реалізації
+
+✅ **TypeScript** - повна типізація всіх компонентів  
+✅ **Адаптивний дизайн** - компоненти працюють на всіх пристроях  
+✅ **Доступність (a11y)** - aria-атрибути, семантична розмітка  
+✅ **Анімації** - плавні переходи з Framer Motion  
+✅ **Модульність** - кожен компонент ізольований  
+✅ **Документація** - детальні stories для кожного компонента  
+✅ **Інтеграція** - підтримка React Hook Form
+
+## 👨‍💻 Розробка нових компонентів
+
+1. Створіть папку в \`src/components/ComponentName/\`
+2. Реалізуйте компонент з TypeScript
+3. Додайте CSS модулі
+4. Створіть \`.stories.tsx\` для документації
+5. Додайте експорт в \`src/components/index.ts\`
+
+## 🧪 Тестування
+
+Компоненти можна тестувати через Storybook:
+\`\`\`bash
+npm run storybook
+\`\`\`
+
+Або через демо-додаток:
+\`\`\`bash
+npm run dev
+\`\`\`
+
+## 📄 Ліцензія
+
+MIT License - дивіться LICENSE файл
