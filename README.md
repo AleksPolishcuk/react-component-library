@@ -69,43 +69,43 @@ npm run dev
 
 ### Input Component
 
-![Input Default State](screenshots/input-default.png)
+![Input Default State](public/screenshots/input-default.png)
 _Звичайний інпут з плейсхолдером_
 
-![Input Password](screenshots/input-password.png)
+![Input Password](public/screenshots/input-password.png)
 _Поле пароля з перемикачем видимості_
 
-![Input Clearable](screenshots/input-clearable.png)
+![Input Clearable](public/screenshots/input-clearable.png)
 _Інпут з кнопкою очищення_
 
 ### Toast Component
 
-![Toast Success](screenshots/toast-success.png)
+![Toast Success](public/screenshots/toast-success.png)
 _Сповіщення про успіх_
 
-![Toast Error](screenshots/toast-error.png)
+![Toast Error](public/screenshots/toast-error.png)
 _Сповіщення про помилку_
 
-![Multiple Toasts](screenshots/toast-multiple.png)
+![Multiple Toasts](public/screenshots/toast-multiple.png)
 _Декілька сповіщень_
 
 ### SidebarMenu Component
 
-![Sidebar Closed](screenshots/sidebar-closed.png)
+![Sidebar Closed](public/screenshots/sidebar-closed.png)
 _Кнопка відкриття меню_
 
-![Sidebar Open](screenshots/sidebar-open.png)
+![Sidebar Open](public/screenshots/sidebar-open.png)
 _Відкрите бічне меню_
 
-![Sidebar Nested](screenshots/sidebar-nested.png)
+![Sidebar Nested](public/screenshots/sidebar-nested.png)
 _Меню з розгорнутим підменю_
 
 ### Storybook Interface
 
-![Storybook UI](screenshots/storybook-ui.png)
+![Storybook UI](public/screenshots/storybook-ui.png)
 _Інтерфейс Storybook з компонентами_
 
-![React Hook Form Demo](screenshots/form-demo.png)
+![React Hook Form Demo](public/screenshots/form-demo.png)
 _Демо інтеграції з React Hook Form_
 
 ## 🛠 Технології
