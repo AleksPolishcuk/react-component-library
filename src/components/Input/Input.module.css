@@ -1,0 +1,185 @@
+.inputContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  width: 100%;
+  max-width: 400px;
+  position: relative;
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-border) 0%, transparent 100%);
+  margin-left: var(--spacing-sm);
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  transition: all var(--transition-base);
+}
+
+.input {
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-xl) var(--spacing-md)
+    var(--spacing-lg);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-base);
+  font-family: var(--font-family);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  transition: all var(--transition-base);
+  outline: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.input::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 0.7;
+}
+
+.input:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.input:focus {
+  border-color: var(--color-primary);
+  box-shadow:
+    0 0 0 3px rgba(99, 102, 241, 0.1),
+    var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.input:focus::placeholder {
+  opacity: 0.5;
+}
+
+.input.error {
+  border-color: var(--color-danger);
+  animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.input.error:focus {
+  box-shadow:
+    0 0 0 3px rgba(239, 68, 68, 0.1),
+    var(--shadow-md);
+}
+
+.iconButton {
+  position: absolute;
+  right: var(--spacing-md);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1.25rem;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-fast);
+  z-index: 1;
+}
+
+.iconButton:hover {
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--color-primary);
+  transform: scale(1.1);
+}
+
+.iconButton:active {
+  transform: scale(0.95);
+}
+
+.errorMessage {
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
+  margin-top: var(--spacing-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  animation: slideIn 0.3s ease-out;
+}
+
+.errorMessage::before {
+  content: '⚠️';
+  font-size: 0.875em;
+}
+
+/* Animations */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-2px);
+  }
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Floating label variant */
+.inputContainer.floating {
+  position: relative;
+}
+
+.floating .label {
+  position: absolute;
+  left: var(--spacing-lg);
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--color-surface);
+  padding: 0 var(--spacing-xs);
+  transition: all var(--transition-base);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.floating .input:focus + .label,
+.floating .input:not(:placeholder-shown) + .label {
+  top: 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-primary);
+  transform: translateY(-50%);
+}
+
+.floating .input {
+  padding-top: var(--spacing-lg);
+}
